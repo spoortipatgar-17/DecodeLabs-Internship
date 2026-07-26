@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>View Ideas</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+
+<body>
+
+
+<h1>Submitted Ideas</h1>
+
+
+<table border="1">
+
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Title</th>
+<th>Description</th>
+<th>Demand</th>
+<th>Cost</th>
+<th>Risk</th>
+<th>Score</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+
+{% for idea in ideas %}
+
+<tr>
+
+<td>{{idea.id}}</td>
+
+<td>{{idea.name}}</td>
+
+<td>{{idea.title}}</td>
+
+<td>{{idea.description}}</td>
+
+<td>{{idea.demand}}</td>
+
+<td>{{idea.cost}}</td>
+
+<td>{{idea.risk}}</td>
+
+<td>{{idea.score}}</td>
+
+<td>{{idea.status}}</td>
+
+
+<td>
+
+<a href="/approve/{{idea.id}}">
+<button>Approve</button>
+</a>
+
+
+<a href="/reject/{{idea.id}}">
+<button>Reject</button>
+</a>
+
+
+<a href="/delete/{{idea.id}}">
+<button>Delete</button>
+</a>
+
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</table>
+
+
+</body>
+</html>
